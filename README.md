@@ -1,17 +1,31 @@
-# todo
+# PR2 Booking Service - SkyBook Salesforce Project
 
-A simple command-line to-do list app.
+An Apex service for the `PR2_Booking__c` custom object that queries and
+reports on airline booking data — passenger, flight, status, payment, and
+fare details — for the SkyBook Salesforce org.
+
+## Project Structure
+
+```
+force-app/main/default/classes/   Apex classes (PR2_BookingService and metadata)
+scripts/apex/                     Anonymous Apex scripts for ad-hoc runs (sf apex run)
+reports/                          Exported reports and query output
+```
+
+`PR2_BookingService.getAllBookings()` queries `PR2_Booking__c` (with the
+related `Passenger__r` and `Flight__r` records) ordered by booking date,
+most recent first.
 
 ## Usage
 
+Deploy the Apex class to a target org:
+
 ```
-python3 todo.py add "Buy milk"
-python3 todo.py list
-python3 todo.py done 1
-python3 todo.py remove 1
+sf project deploy start --target-org <org-alias>
 ```
 
-Tasks are stored in `~/.todo.json` by default. Use `-f`/`--file` to point at a different JSON file.
+Run the sample script against the org to list all bookings:
 
-
-Tested push/pull workflow on 08/05/2026 10:39:15.
+```
+sf apex run --file scripts/apex/PR2_BookingService_run.apex --target-org <org-alias>
+```
