@@ -1,0 +1,10 @@
+<template>
+    <lightning-card title="PR2 Booking Report" icon-name="standard:orders">
+        <lightning-datatable
+            key-field="Booking_Reference__c"
+            data={bookings}
+            columns={columns}
+            hide-checkbox-column="true">
+        </lightning-datatable>
+    </lightning-card>
+</template>
